@@ -1,5 +1,5 @@
-const CLOUDINARY_CLOUD_NAME = "djgtpzrev"; // Your Cloudinary cloud name
-const CLOUDINARY_UPLOAD_PRESET = "filmfactory"; // You'll need to create this upload preset
+const CLOUDINARY_CLOUD_NAME = "dkxxa3xt0"; // Your Cloudinary cloud name
+const CLOUDINARY_UPLOAD_PRESET = "arjunandemo"; // You'll need to create this upload preset
 
 export const uploadToCloudinary = async (file) => {
   const formData = new FormData();
@@ -31,19 +31,19 @@ export const uploadToCloudinary = async (file) => {
   }
 };
 
-import { deleteImageDirect } from './deleteImageDirect.js';
+import { deleteImageDirect } from "./deleteImageDirect.js";
 
 export const deleteFromCloudinary = async (publicId) => {
   try {
-    console.log('🗑️ Attempting to delete image with public_id:', publicId);
+    console.log("🗑️ Attempting to delete image with public_id:", publicId);
 
     // Use signed deletion method for reliable deletion
     const result = await deleteImageDirect(publicId);
 
-    if (result.result === 'ok') {
-      console.log('✅ Successfully deleted image from Cloudinary');
+    if (result.result === "ok") {
+      console.log("✅ Successfully deleted image from Cloudinary");
     } else {
-      console.warn('⚠️ Cloudinary deletion result:', result.result);
+      console.warn("⚠️ Cloudinary deletion result:", result.result);
     }
 
     return result;
@@ -52,11 +52,11 @@ export const deleteFromCloudinary = async (publicId) => {
 
     // If signed deletion fails, try the old method as fallback
     try {
-      console.log('🔄 Trying fallback deletion method...');
+      console.log("🔄 Trying fallback deletion method...");
 
       const formData = new FormData();
-      formData.append('public_id', publicId);
-      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      formData.append("public_id", publicId);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
       const response = await fetch(
         `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/destroy`,
@@ -67,7 +67,7 @@ export const deleteFromCloudinary = async (publicId) => {
       );
 
       const data = await response.json();
-      console.log('🔄 Fallback deletion response:', data);
+      console.log("🔄 Fallback deletion response:", data);
       return data;
     } catch (fallbackError) {
       console.error("❌ Both deletion methods failed:", fallbackError);
