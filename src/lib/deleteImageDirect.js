@@ -2,9 +2,9 @@ import axios from "axios";
 import CryptoJS from "crypto-js";
 
 export const deleteImageDirect = async (publicId) => {
-  const cloudName = "dkxxa3xt0";
-  const apiKey = "589817998293287";
-  const apiSecret = "Y-2E_wRDgmsYkOrk4F0qKl3R7YE";
+  const cloudName = "dz8c05aol";
+  const apiKey = "876268922636136";
+  const apiSecret = "iVeTX2R2OCGco0DVh8l8zxAeqCA";
 
   const timestamp = Math.floor(Date.now() / 1000);
 

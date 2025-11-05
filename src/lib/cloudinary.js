@@ -1,5 +1,5 @@
-const CLOUDINARY_CLOUD_NAME = "dkxxa3xt0"; // Your Cloudinary cloud name
-const CLOUDINARY_UPLOAD_PRESET = "arjunandemo"; // You'll need to create this upload preset
+const CLOUDINARY_CLOUD_NAME = "dz8c05aol"; // Your Cloudinary cloud name
+const CLOUDINARY_UPLOAD_PRESET = "vividstudio"; // You'll need to create this upload preset
 
 export const uploadToCloudinary = async (file) => {
   const formData = new FormData();
